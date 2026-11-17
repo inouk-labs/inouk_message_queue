@@ -113,7 +113,7 @@
                         </div>
 
                         <group>
-                            <group class="ik_lw170">
+                            <group class="ik_lw180">
                                 <field string="Cloud ID" name="queue_message_id" />
                                 <field name="processor_id" />
                                 <label for="stats_category" string="Stats categ. / target"/>
@@ -127,7 +127,7 @@
                                 <field name="attempt_as_text" />
                                 <field name="enqueued_time" />
                             </group>
-                            <group class="ik_lw170">
+                            <group class="ik_lw180">
                                 <field name="group" />
                                 <field name="parent_message_id" />
                                 <field name="target_children_count" />
@@ -136,7 +136,7 @@
                                 <field name="end_time" />
                                 <field name="visibility_time" invisible="queue_provider != 'pgsql'" />
                             </group>
-                            <group col="4" colspan="4" style="margin-top: -9px;">                          
+                            <group class="ik_lw180" col="4" colspan="4" style="margin-top: -9px;">                          
                                 <field name="operator_comment" colspan="4" />
                             </group>
                         </group>
@@ -149,12 +149,12 @@
                             </page>
                             <page string="Log / Debug">
                                 <group>
-                                    <group>
+                                    <group class="ik_lw180">
                                         <field name="ikpdb_debug" />
                                         <field name="logging_activated" readonly="1" />
                                         
                                     </group>
-                                    <group>
+                                    <group class="ik_lw180">
                                         <field name="capture_console" />
                                         
                                     </group>
@@ -169,7 +169,7 @@
                                 </field>
                             </page>
                             <page string="Exec. params.">
-                                <group>
+                                <group class="ik_lw180">
                                     <field name="code" />
                                     <field name="context" />
                                     <field name="payload" />
@@ -195,12 +195,12 @@
                             </page>
                             <page string="Debug">
                                     
-                                <group>
+                                <group class="ik_lw180">
                                     <group class="ik_lw180">
                                         <field name="id" />
 
                                     </group>
-                                    <group>
+                                    <group class="ik_lw180">
                                     </group>
                                 </group>
                                 <group>
