@@ -143,7 +143,9 @@
 
                         <notebook>
                             <page string="Result">
-                                <field name="result" widget="ace" readonly="1" />
+                                <group>
+                                    <field name="result" nolabel="1" colspan="2" readonly="1" />
+                                </group>
                             </page>
                             <page string="Log / Debug">
                                 <group>
