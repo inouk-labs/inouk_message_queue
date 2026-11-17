@@ -121,7 +121,7 @@
 
                         <notebook>
                             <page string="Result">
-                                <field name="result" readonly="1" class="text-break" />
+                                <field name="result" readonly="1" class="text-break font-monospace" />
                             </page>
                             <page string="Log">
                                 <group>

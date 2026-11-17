@@ -144,7 +144,7 @@
                         <notebook>
                             <page string="Result">
                                 <group>
-                                    <field name="result" nolabel="1" colspan="2" readonly="1" class="text-break" />
+                                    <field name="result" nolabel="1" colspan="2" readonly="1" class="text-break font-monospace" />
                                 </group>
                             </page>
                             <page string="Log / Debug">
@@ -170,10 +170,10 @@
                             </page>
                             <page string="Exec. params.">
                                 <group class="ik_lw180">
-                                    <field name="code" />
-                                    <field name="context" />
-                                    <field name="payload" />
-                                    <field name="raw_message_body" readonly="1" class="text-break" />
+                                    <field name="code" class="text-break font-monospace" />
+                                    <field name="context" class="text-break font-monospace" />
+                                    <field name="payload" class="text-break font-monospace" />
+                                    <field name="raw_message_body" readonly="1" class="text-break font-monospace" />
                                 </group>
                             </page>
                             <page string="Exec. history">
