@@ -113,7 +113,7 @@
                         </div>
 
                         <group>
-                            <group>
+                            <group class="ik_lw170">
                                 <field string="Cloud ID" name="queue_message_id" />
                                 <field name="processor_id" />
                                 <label for="stats_category" string="Stats categ. / target"/>
@@ -127,7 +127,7 @@
                                 <field name="attempt_as_text" />
                                 <field name="enqueued_time" />
                             </group>
-                            <group class="ik_lw180">
+                            <group class="ik_lw170">
                                 <field name="group" />
                                 <field name="parent_message_id" />
                                 <field name="target_children_count" />
@@ -144,7 +144,7 @@
                         <notebook>
                             <page string="Result">
                                 <group>
-                                    <field name="result" nolabel="1" colspan="2" readonly="1" />
+                                    <field name="result" nolabel="1" colspan="2" readonly="1" class="text-break" />
                                 </group>
                             </page>
                             <page string="Log / Debug">
@@ -173,11 +173,11 @@
                                     <field name="code" />
                                     <field name="context" />
                                     <field name="payload" />
-                                    <field name="raw_message_body" readonly="1" widget="ace" options="{'mode': 'python'}" />
+                                    <field name="raw_message_body" readonly="1" class="text-break" />
                                 </group>
                             </page>
                             <page string="Exec. history">
-                                <group>
+                                <group class="ik_lw180">
                                     <field name="queue_message_id_history" readonly="1" colspan="4" />
                                 </group>
                                 
@@ -196,7 +196,7 @@
                             <page string="Debug">
                                     
                                 <group>
-                                    <group>
+                                    <group class="ik_lw180">
                                         <field name="id" />
 
                                     </group>
@@ -204,17 +204,17 @@
                                     </group>
                                 </group>
                                 <group>
-                                    <group class="ik_lw200">
+                                    <group class="ik_lw180">
                                         <field name="queue_type" />
                                         <field name="attempt" />
                                         <field name="max_number_of_attempts" />
                                     </group>
-                                    <group class="ik_lw200">
+                                    <group class="ik_lw180">
                                         <field name="queue_provider" />
                                         <field name="processing_id" />
                                     </group>
                                 </group>
-                                <group class="ik_lw200">
+                                <group class="ik_lw180">
                                     <field name="message_deduplication_id" class="text-overflow: ellipsis;" />
                                 </group>
 

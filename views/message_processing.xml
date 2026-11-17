@@ -98,7 +98,7 @@
                         </div>
 
                         <group>
-                            <group>
+                            <group class="ik_lw140">
                                 <field name="processor_id" />
                                 <field name="queue_id" />
                                 <label for="stats_category" string="Stats categ. / target"/>
@@ -110,7 +110,7 @@
                                 <field name="processing_time" />
                                 
                             </group>
-                            <group>
+                            <group class="ik_lw140">
                                 <field name="user_id"/>
                                 <field name="worker_type"/>
                                 <field name="attempt"/>
@@ -121,7 +121,7 @@
 
                         <notebook>
                             <page string="Result">
-                                <field name="result" readonly="1" />
+                                <field name="result" readonly="1" class="text-break" />
                             </page>
                             <page string="Log">
                                 <group>
@@ -137,7 +137,7 @@
                             </page>
                             <page string="Debug" groups="inouk_message_queue.group_debug">
                                 <group>
-                                    <group>
+                                    <group class="ik_lw140">
                                         <field name="id" />
 
                                     </group>
