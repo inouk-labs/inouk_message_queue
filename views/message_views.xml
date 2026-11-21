@@ -113,7 +113,7 @@
                         </div>
 
                         <group>
-                            <group>
+                            <group class="ik_lw180">
                                 <field string="Cloud ID" name="queue_message_id" />
                                 <field name="processor_id" />
                                 <label for="stats_category" string="Stats categ. / target"/>
@@ -136,23 +136,25 @@
                                 <field name="end_time" />
                                 <field name="visibility_time" invisible="queue_provider != 'pgsql'" />
                             </group>
-                            <group col="4" colspan="4" style="margin-top: -9px;">                          
+                            <group class="ik_lw180" col="4" colspan="4" style="margin-top: -9px;">                          
                                 <field name="operator_comment" colspan="4" />
                             </group>
                         </group>
 
                         <notebook>
                             <page string="Result">
-                                <field name="result" widget="ace" readonly="1" />
+                                <group>
+                                    <field name="result" nolabel="1" colspan="2" readonly="1" class="text-break font-monospace" />
+                                </group>
                             </page>
                             <page string="Log / Debug">
                                 <group>
-                                    <group>
+                                    <group class="ik_lw180">
                                         <field name="ikpdb_debug" />
                                         <field name="logging_activated" readonly="1" />
                                         
                                     </group>
-                                    <group>
+                                    <group class="ik_lw180">
                                         <field name="capture_console" />
                                         
                                     </group>
@@ -167,15 +169,15 @@
                                 </field>
                             </page>
                             <page string="Exec. params.">
-                                <group>
-                                    <field name="code" />
-                                    <field name="context" />
-                                    <field name="payload" />
-                                    <field name="raw_message_body" readonly="1" widget="ace" options="{'mode': 'python'}" />
+                                <group class="ik_lw180">
+                                    <field name="code" class="text-break font-monospace" />
+                                    <field name="context" class="text-break font-monospace" />
+                                    <field name="payload" class="text-break font-monospace" />
+                                    <field name="raw_message_body" readonly="1" class="text-break font-monospace" />
                                 </group>
                             </page>
                             <page string="Exec. history">
-                                <group>
+                                <group class="ik_lw180">
                                     <field name="queue_message_id_history" readonly="1" colspan="4" />
                                 </group>
                                 
@@ -193,26 +195,26 @@
                             </page>
                             <page string="Debug">
                                     
-                                <group>
-                                    <group>
+                                <group class="ik_lw180">
+                                    <group class="ik_lw180">
                                         <field name="id" />
 
                                     </group>
-                                    <group>
+                                    <group class="ik_lw180">
                                     </group>
                                 </group>
                                 <group>
-                                    <group class="ik_lw200">
+                                    <group class="ik_lw180">
                                         <field name="queue_type" />
                                         <field name="attempt" />
                                         <field name="max_number_of_attempts" />
                                     </group>
-                                    <group class="ik_lw200">
+                                    <group class="ik_lw180">
                                         <field name="queue_provider" />
                                         <field name="processing_id" />
                                     </group>
                                 </group>
-                                <group class="ik_lw200">
+                                <group class="ik_lw180">
                                     <field name="message_deduplication_id" class="text-overflow: ellipsis;" />
                                 </group>
 
