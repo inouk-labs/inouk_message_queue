@@ -15,5 +15,6 @@ from . import test_registry_signaling
 from . import test_failure_outcome_notification
 from . import test_task_status_outcome
 from . import test_slack_teams_escaping
+from . import test_planned_time_zone
 
 __all__ = ['run_phase1_tests']

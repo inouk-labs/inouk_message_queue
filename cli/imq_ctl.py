@@ -29,7 +29,7 @@ READY_COUNT_SQL_STD = """
 SELECT count(*) FROM imq_message
 WHERE queue_id = %s
   AND state IN ('pending', 'retry')
-  AND (planned_time IS NULL OR planned_time < NOW())
+  AND (planned_time IS NULL OR planned_time < NOW() AT TIME ZONE 'UTC')
 """
 
 READY_COUNT_SQL_FIFO = """
@@ -41,7 +41,7 @@ WITH sq1 AS (
 )
 SELECT count(*) FROM sq1
 WHERE state IN ('pending', 'retry')
-  AND (planned_time IS NULL OR planned_time < NOW())
+  AND (planned_time IS NULL OR planned_time < NOW() AT TIME ZONE 'UTC')
   AND (prev_state IN ('done', 'terminated', 'archived') OR prev_state IS NULL)
 """
 

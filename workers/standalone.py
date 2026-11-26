@@ -993,7 +993,7 @@ class StandaloneWorker(BaseWorker):
                             FROM imq_message
                             WHERE queue_id = %s
                               AND state IN ('pending', 'retry')
-                              AND (planned_time IS NULL OR planned_time <= NOW())
+                              AND (planned_time IS NULL OR planned_time <= NOW() AT TIME ZONE 'UTC')
                         """
                         cr.execute(sql, (queue_id,))
                         result = cr.fetchone()

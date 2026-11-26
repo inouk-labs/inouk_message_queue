@@ -34,18 +34,25 @@ TLS = threading.local()
 _logger = logging.getLogger('IMQWorker')
 
 
+# `NOW() AT TIME ZONE 'UTC'`, never a bare `NOW()`: the imq_message time columns are
+# `timestamp without time zone` holding UTC, as Odoo writes them, while NOW() carries a zone.
+# Compared with it, a naive column is read in the SESSION's time zone, which Odoo leaves to
+# the cluster's configuration: on a cluster set to Europe/Paris, a retry planned five minutes
+# ahead would read as already past and run at once; west of UTC it would wait hours longer.
+# Written from it, start_time would be stored in the session's local time. The same holds for
+# the READY count of imq-ctl and the queue depth of the standalone worker, which mirror these.
 PGSQL_GET_MESSAGE_SQL_std = """
 UPDATE imq_message 
 SET 
     state = 'wip',
-    start_time = now()
+    start_time = NOW() AT TIME ZONE 'UTC'
 WHERE id = (
     SELECT id
     FROM imq_message
     WHERE 
             queue_id = %s
         AND state in ('pending', 'retry')
-        AND ( planned_time IS NULL OR planned_time < NOW() )
+        AND ( planned_time IS NULL OR planned_time < NOW() AT TIME ZONE 'UTC' )
         AND (%s IS NULL OR id = %s OR queue_message_id = %s)
     ORDER BY enqueued_time  
     FOR UPDATE SKIP LOCKED LIMIT 1
@@ -56,7 +63,7 @@ PGSQL_GET_MESSAGE_SQL_fifo = """
 UPDATE imq_message
 SET
     state = 'wip',
-    start_time = now()
+    start_time = NOW() AT TIME ZONE 'UTC'
 WHERE id = (
     WITH sq1 AS (
         SELECT
@@ -73,7 +80,7 @@ WHERE id = (
         GROUP BY im."group", im.id, im.name, im.state
     )
     SELECT id FROM sq1
-    WHERE sq1.state in ('pending', 'retry') AND ( planned_time IS NULL OR planned_time < NOW() ) AND (sq1.prev_state IN ('done', 'terminated', 'archived') OR sq1.prev_state IS NULL )
+    WHERE sq1.state in ('pending', 'retry') AND ( planned_time IS NULL OR planned_time < NOW() AT TIME ZONE 'UTC' ) AND (sq1.prev_state IN ('done', 'terminated', 'archived') OR sq1.prev_state IS NULL )
     FOR UPDATE SKIP LOCKED
     LIMIT 1
 ) RETURNING id;

@@ -1534,7 +1534,7 @@ The `queues[].depth` field shows the **real-time backlog** of processable messag
 
 **Definition**: Messages where:
 - `state` is in (`'pending'`, `'retry'`) 
-- AND (`planned_time` IS NULL OR `planned_time` <= NOW())
+- AND (`planned_time` IS NULL OR `planned_time` <= NOW() AT TIME ZONE 'UTC')
 
 **Operational Significance**:
 - **depth = 0**: Queue is current, no backlog
@@ -1614,7 +1614,7 @@ curl http://localhost:8080/metrics
 **Queue Depth Metrics:**
 - `imq_worker_queue_depth{queue="default"}` - Current processable message count per queue
 
-**Queue Depth Definition**: Messages where `state ∈ ('pending','retry')` AND `(planned_time IS NULL OR planned_time <= NOW())`
+**Queue Depth Definition**: Messages where `state ∈ ('pending','retry')` AND `(planned_time IS NULL OR planned_time <= NOW() AT TIME ZONE 'UTC')`
 
 **Note**: Queue depth metrics are cached and updated every 30 seconds by default (configurable via `--queue-depth-caching-period-s`).
 

@@ -119,7 +119,7 @@ kill %1
 **Queue Depth Metrics:**
 - `imq_worker_queue_depth{queue="default"}` - Current processable message count per queue
 
-**Queue Depth Definition**: Messages where `state ∈ ('pending','retry')` AND `(planned_time IS NULL OR planned_time <= NOW())`
+**Queue Depth Definition**: Messages where `state ∈ ('pending','retry')` AND `(planned_time IS NULL OR planned_time <= NOW() AT TIME ZONE 'UTC')`
 
 **Note**: Queue depth metrics are cached and updated every 30 seconds by default (configurable via `--queue-depth-caching-period-s`).
 ```
