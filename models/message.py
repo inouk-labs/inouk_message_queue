@@ -35,11 +35,15 @@ IMQ_MESSAGE_TYPES = [
 ]
 
 
+# The age is measured against `NOW() AT TIME ZONE 'UTC'`: end_time is a naive UTC timestamp,
+# and a bare NOW() would read it in the session's time zone, which Odoo leaves to the
+# cluster's configuration (see the pickup queries in models/worker_pgsql.py).
+#
 # Tier-2 retention: delete the whole message (cascades to processing + logs).
 PURGE_MESSAGE_HISTORY_SQL = """
     DELETE FROM imq_message
     WHERE
-        end_time < (NOW() - INTERVAL '%s hours')
+        end_time < ((NOW() AT TIME ZONE 'UTC') - INTERVAL '%s hours')
     AND state NOT IN ('failed', 'retry', 'reset', 'wip', 'archived');"""
 
 # Tier-1 retention: drop only the bulky processing logs for old-but-kept
@@ -50,7 +54,7 @@ PURGE_PROCESSING_LOGS_SQL = """
     DELETE FROM imq_message_processing_log
     WHERE message_id IN (
         SELECT id FROM imq_message
-        WHERE end_time < (NOW() - INTERVAL '%s hours')
+        WHERE end_time < ((NOW() AT TIME ZONE 'UTC') - INTERVAL '%s hours')
           AND state NOT IN ('failed', 'retry', 'reset', 'wip', 'archived')
     );"""
 

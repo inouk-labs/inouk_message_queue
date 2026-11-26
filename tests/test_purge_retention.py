@@ -77,3 +77,31 @@ class TestImqPurgeRetention(TransactionCase):
         self.assertFalse(Log.browse(ids['mid_l']).exists())
         # old: message gone (cascade removes processing + logs)
         self.assertFalse(Msg.browse(ids['old_m']).exists())
+
+    # ----- the age does not depend on the session's time zone ------------------
+    def _purge(self):
+        self.env.flush_all()
+        with patch.object(self.env.cr, 'commit', lambda: None):
+            self.env['imq.message'].purge_messages_history()
+        self.env.invalidate_all()
+
+    def test_a_session_east_of_utc_keeps_logs_within_their_retention(self):
+        """end_time holds naive UTC. Read in the session's zone, in Europe/Paris a message
+        that ended 9.5 h ago would look an hour or two older, and lose its logs before the
+        10 h retention ran out. `SET LOCAL` is cancelled by the test's rollback."""
+        self.env.cr.execute("SET LOCAL TimeZone = 'Europe/Paris'")
+        _msg, _proc, log = self._msg(9.5)
+        self._purge()
+        self.assertTrue(self.env['imq.message_processing_log'].browse(log.id).exists(),
+                        "a log 9.5 h old is within a 10 h retention, "
+                        "whatever the session's time zone")
+
+    def test_a_session_west_of_utc_drops_logs_past_their_retention(self):
+        """The mirror error: in America/New_York a message that ended 12 h ago would look
+        hours younger, and keep its logs past the 10 h retention."""
+        self.env.cr.execute("SET LOCAL TimeZone = 'America/New_York'")
+        _msg, _proc, log = self._msg(12)
+        self._purge()
+        self.assertFalse(self.env['imq.message_processing_log'].browse(log.id).exists(),
+                         "a log 12 h old is past a 10 h retention, "
+                         "whatever the session's time zone")
