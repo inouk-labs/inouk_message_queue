@@ -119,6 +119,38 @@ class TestImqDedupWindow(TransactionCase):
             "a zero-length window must hold nothing, however long the transaction "
             "has been open")
 
+    # ----- the window does not depend on the session's time zone ---------------
+    def _set_session_time_zone(self, zone):
+        """`SET LOCAL` holds until the end of the transaction; the ROLLBACK TO SAVEPOINT
+        that closes every TransactionCase test cancels it, so the next test is back on
+        the cluster's zone."""
+        self.env.cr.execute("SET LOCAL TimeZone = %s", (zone,))
+
+    def test_a_session_east_of_utc_still_finds_the_duplicate(self):
+        """`enqueued_time` holds naive UTC, the clock it is compared with carries a zone,
+        and PostgreSQL reads the naive side in the session's zone, which Odoo leaves to
+        the cluster. Compared that way, in Europe/Paris a message enqueued now reads as
+        one or two hours old, outside a 600 s window, and no duplicate is ever found."""
+        self._set_session_time_zone('Europe/Paris')
+        self._enqueue(interval_s=600)
+        response = self._enqueue(interval_s=600)
+        self.assertEqual(response.get('error_code'), 'MESSAGE_IS_DUPLICATED')
+        self.assertEqual(self._sent(), 1,
+                         "a message enqueued a moment ago is inside a 600 s window, "
+                         "whatever the session's time zone")
+
+    def test_a_session_west_of_utc_lets_an_expired_duplicate_through(self):
+        """The mirror error: in America/New_York the same naive UTC reads as hours
+        younger than it is, so a message past its window would still block its
+        duplicates."""
+        self._set_session_time_zone('America/New_York')
+        self._enqueue(interval_s=600)
+        self._age_the_only_message(700)
+        self._enqueue(interval_s=600)
+        self.assertEqual(self._sent(), 2,
+                         "a message enqueued 700 s ago is outside a 600 s window, "
+                         "whatever the session's time zone")
+
     def test_a_negative_window_is_refused(self):
         """Not clamped to 0: silently turning a bug into 'never deduplicate' would hide it
         behind behaviour that looks deliberate."""

@@ -37,11 +37,19 @@ _logger = logging.getLogger(__name__)
 # One bias remains and is the safe one: because enqueued_time is truncated DOWN, a message
 # looks up to a second older than it is, so a window is effectively up to a second short.
 # That errs toward NOT suppressing -- running twice, never silently skipping.
+#
+# `AT TIME ZONE 'UTC'`: enqueued_time is a `timestamp without time zone` holding UTC (Odoo
+# runs its processes in UTC), while clock_timestamp() is a `timestamp with time zone`. Mixed
+# in one comparison, PostgreSQL reads enqueued_time in the SESSION's time zone, which Odoo
+# leaves to the cluster's configuration. On a cluster set to Europe/Paris a message enqueued
+# a second ago would read as one or two hours old and fall out of every shorter window; west
+# of UTC it would read as younger than it is and block its duplicates past the window.
+# Converting the clock to naive UTC compares the two in the same zone, whatever the session's.
 CHECK_MESSAGE_DUPLICATE_SQL = """SELECT id
 FROM imq_message
 WHERE
     state IN ('wip', 'pending', 'retry')
-AND enqueued_time > clock_timestamp() - make_interval(secs => %s)
+AND enqueued_time > (clock_timestamp() AT TIME ZONE 'UTC') - make_interval(secs => %s)
 AND message_deduplication_id = %s;
 """
 
